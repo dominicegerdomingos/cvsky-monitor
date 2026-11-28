@@ -4,8 +4,11 @@ on:
   workflow_dispatch:          # started every 2 min by cron-job.org
     inputs:
       mode:
-        description: "run = normal check, test = Telegram test message"
+        description: "run = normal check, test = Telegram test message, probe = test alert for probe_date"
         default: run
+      probe_date:
+        description: "Date for probe mode (YYYY-MM-DD)"
+        default: "2027-01-08"
   schedule:
     - cron: "7,22,37,52 * * * *"   # backup only, in case cron-job.org stops
 
@@ -37,6 +40,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.mode }}" = "test" ]; then
             python monitor.py --test-telegram
+          elif [ "${{ github.event.inputs.mode }}" = "probe" ]; then
+            python monitor.py --probe "${{ github.event.inputs.probe_date }}"
           else
             python monitor.py
           fi

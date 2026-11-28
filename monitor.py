@@ -380,6 +380,21 @@ def label(status: str) -> str:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--probe":
+        # Phase-6 test: check any date and send real alerts, without touching state
+        iso = sys.argv[2]
+        res = parse_page(fetch(booking_url(iso)))
+        log(f"probe {iso}: {res['status']} {res['detail']}")
+        sent = 0
+        for f in res["flights"]:
+            log(f"  {f['flight_no']} {f['dep_time']} {f['status']} {f['fares'] or f['best_price']}")
+            if f["status"] == "AVAILABLE":
+                sent += telegram("🧪 TESTMELDUNG (kein echter Alarm)\n\n"
+                                 + msg_available(iso, f, False))
+        if not sent:
+            telegram(f"🧪 Testprüfung {de_date(iso)}: {label(res['status'])}, "
+                     f"keine freien Plätze gefunden.")
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "--test-telegram":
         ok = telegram("🧪 Test vom CVSky-Monitor (GitHub). Telegram funktioniert.\n"
                       f"Beispiel-Link:\n{booking_url(DATES[0])}")
