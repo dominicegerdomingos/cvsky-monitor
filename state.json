@@ -40,7 +40,12 @@
       "at": "2026-11-28T10:05:07+00:00",
       "kind": "started",
       "text": "Di 05.01.2027: ausgebucht\nMi 06.01.2027: ausgebucht"
+    },
+    {
+      "at": "2026-11-29T08:00:59+00:00",
+      "kind": "heartbeat",
+      "text": "Di 05.01.2027: ausgebucht\nMi 06.01.2027: ausgebucht"
     }
   ],
-  "last_heartbeat": "2026-11-28"
+  "last_heartbeat": "2026-11-29"
 }
