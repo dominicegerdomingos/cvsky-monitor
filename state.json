@@ -1,10 +1,10 @@
 {
   "dates": {
     "2027-01-05": "SOLD_OUT",
-    "2027-01-06": "AVAILABLE"
+    "2027-01-06": "SOLD_OUT"
   },
   "error_alerted": false,
-  "error_streak": 1,
+  "error_streak": 0,
   "flights": {
     "2027-01-05|7B-121|08:25": {
       "since": "2026-11-28T10:05:06+00:00",
