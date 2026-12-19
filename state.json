@@ -225,7 +225,12 @@
       "at": "2026-12-18T18:04:52+00:00",
       "kind": "recovered",
       "text": ""
+    },
+    {
+      "at": "2026-12-19T08:01:20+00:00",
+      "kind": "heartbeat",
+      "text": "Di 05.01.2027: ausgebucht\nMi 06.01.2027: ausgebucht"
     }
   ],
-  "last_heartbeat": "2026-12-18"
+  "last_heartbeat": "2026-12-19"
 }
